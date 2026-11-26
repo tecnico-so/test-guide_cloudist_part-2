@@ -1,4 +1,4 @@
-# Guião de teste para o CloudIST - parte 2...
+# Guião de teste para o CloudIST - parte 2
 
 ![IST](img/IST_DEI.png)  
 
@@ -21,7 +21,7 @@ No final deste guião, deverá ser capaz de:
 - Definir casos de teste e prever os resultados esperados;
 - Criar situações controladas para testar a concorrência e a resposta a sinais.
 
-## Testar
+## Como Testar o Projeto com Servidor e Clientes
 
 Um teste a um programa é apenas uma amostra entre todas as execuções possíveis.
 Um resultado errado revela uma falha.
@@ -68,12 +68,12 @@ Calculem sempre o resultado antes de chamar `DBG`, para que o pedido seja execut
 No Makefile, acrescentem estas linhas e confirmem que a regra que compila cada ficheiro C usa `$(CPPFLAGS)`.
 
 ```make
-ifeq ($(DEBUG),1)
+ifeq ($(SO_DEBUG),1)
 CPPFLAGS += -DSO_DBG
 endif
 ```
 
-Ativem as mensagens com `make -B DEBUG=1`. 
+Ativem as mensagens com `make -B SO_DEBUG=1`. 
 A opção `-B` força a recompilação, mesmo que só tenham mudado a opção na linha de comandos. 
 Para voltar ao normal, usem `make -B`.
 
@@ -264,3 +264,5 @@ Em cada experiência, a conclusão depende do que observaram.
 Por exemplo, ver o cliente desligar-se confirma que a sessão terminou. 
 Conseguir reservar novamente toda a RAM mostra também que o servidor recuperou os recursos. 
 Ao descreverem um teste, indiquem sempre que observação sustenta a vossa conclusão e em que condições a obtiveram.
+
+Um resultado errado revela uma falha, mas vários resultados certos não garantem que o programa funcione em todas as condições.
