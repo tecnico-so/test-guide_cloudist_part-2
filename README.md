@@ -1,4 +1,4 @@
-# Guião de teste para o CloudIST — parte 2
+# Guião de testes para o CloudIST — parte 2
 
 ![IST](img/IST_DEI.png)
 
@@ -148,10 +148,11 @@ Em todas as tentativas, a listagem deverá indicar zero VMs em execução.
 
 #### 2.1 Introduzir uma espera no cliente
 
-Usar a versão com várias tarefas e a mesma configuração do servidor, com `max_clients = 2`.
+Usar a versão com várias *threads* e a mesma configuração do servidor, com `max_clients = 2`.
 
 Criar `espera.conf` fora de `servidor`, com uma única linha, `E 15000`. 
-O cliente espera 15 segundos antes de chegar ao fim do ficheiro e se desligar. A espera ocorre no cliente e mantém a sessão ocupada.
+O cliente espera 15 segundos antes de chegar ao fim do ficheiro e se desligar. 
+A espera ocorre no cliente e mantém a sessão ocupada.
 
 No cliente, imprimir mensagens antes e depois do estabelecimento da ligação e da execução de `E`.
 
@@ -295,6 +296,8 @@ Neste guião, são realizados três testes: verificar reservas com resultados pr
 Ao descrever um teste, é importante identificar as condições iniciais, registar a previsão, apresentar as observações relevantes e justificar a conclusão. 
 Distinguir sempre os acontecimentos registados pelas mensagens de depuração dos resultados que essas mensagens permitem inferir.
 Um resultado errado revela uma falha, mas vários resultados certos não garantem que o programa funcione em todas as condições.
+
+Que outros casos de teste definiria para aumentar a confiança no funcionamento dos programas?
 
 ---
 
