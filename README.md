@@ -85,18 +85,14 @@ Estas mensagens permitem verificar se o pedido recebido pelo servidor correspond
 
 #### 1.2 Configurar o servidor e o cliente
 
-Trabalhar numa diretoria própria. 
-Criar as diretorias `servidor` e `entradas`. Guardar **apenas** esta linha em `servidor/base.conf`. 
+Trabalhar numa diretoria própria. Criar a diretoria `entradas`. 
+
+Criar `cliente.conf` com as duas linhas seguintes. 
 Substituir `/caminho/entradas` pelo caminho absoluto da diretoria vazia criada.
-
-```text
-D pequena /caminho/entradas /bin/true 2 1 1
-```
-
-Fora da diretoria do servidor, criar `cliente.conf` com as duas linhas seguintes. 
 O último argumento de `R` é o tempo máximo em segundos. Caso se esteja ainda no exercício 1 do projeto, omitir esse argumento.
 
 ```text
+D pequena /caminho/entradas /bin/true 2 1 1
 R teste pequena 2 1 60
 L
 ```
@@ -107,7 +103,7 @@ Num terminal, iniciar o servidor.
 Substituir o quinto argumento pelo número de núcleos da máquina.
 
 ```sh
-./CloudIST 1 4 10 4 4 2 reg.fifo servidor
+./CloudIST 1 4 10 4 4 2 reg.fifo
 ```
 
 Noutro terminal, na mesma diretoria, iniciar o cliente.
